@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratório de Segurança: Colisão de Hash</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <h1>Segurança da Informação // Laboratório de Hash</h1>
+            <span class="badge">Módulo Prático</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card intro">
+            <h2>Objetivo do Desafio</h2>
+            <p>
+                Identifique uma <strong>colisão de hash</strong>: encontre duas palavras diferentes (com pelo menos 2 letras cada) que, ao serem processadas pela função <code>calcula_hash</code>, resultem exatamente no mesmo valor numérico.
+            </p>
+            <div class="tip-box">
+                <strong>Dica de Ouro:</strong> Experimente trocar a ordem das letras de uma mesma palavra (anagramas) e observe como o algoritmo se comporta.
+            </div>
+        </section>
+
+        <section class="grid-layout">
+            <!-- Área de Teste Interativo -->
+            <div class="card">
+                <h3>Simulador de Colisão</h3>
+                <div class="input-group">
+                    <label for="palavra1">Palavra 1 (mín. 2 letras):</label>
+                    <input type="text" id="palavra1" placeholder="Ex: AMOR" autocomplete="off">
+                    <div class="hash-output">Hash: <span id="hash1">-</span></div>
+                </div>
+
+                <div class="input-group">
+                    <label for="palavra2">Palavra 2 (mín. 2 letras):</label>
+                    <input type="text" id="palavra2" placeholder="Ex: ROMA" autocomplete="off">
+                    <div class="hash-output">Hash: <span id="hash2">-</span></div>
+                </div>
+
+                <div class="actions">
+                    <button id="btn-testar" class="btn-primary">Verificar Colisão</button>
+                    <button id="btn-exemplo" class="btn-secondary">Testar Anagrama</button>
+                </div>
+
+                <div id="resultado-box" class="result-neutral">
+                    Digite duas palavras diferentes acima para iniciar o teste.
+                </div>
+            </div>
+
+            <!-- Área do Código Fonte -->
+            <div class="card">
+                <h3>Código da Função Analisada</h3>
+                <p class="small-text">Esta é a função vulnerável rodando nos bastidores desta página:</p>
+                <pre class="code-block"><code>function calcula_hash(texto) {
+  let soma = 0;
+  for (let i = 0; i &lt; texto.length; i++) {
+    // Soma o valor ASCII de cada caractere
+    soma += texto.charCodeAt(i);
+  }
+  // Retorna o resto da divisão por 1000
+  return soma % 1000;
+}</code></pre>
+                <p class="small-text">
+                    <strong>Por que isso importa?</strong> Algoritmos reais (como SHA-256) possuem o <em>efeito avalanche</em>: mudar uma única letra altera completamente o resultado.
+                </p>
+            </div>
+        </section>
+
+        <!-- Console de Execução -->
+        <section class="card">
+            <div class="console-header">
+                <h3>Console de Testes</h3>
+                <button id="btn-limpar" class="btn-outline">Limpar Console</button>
+            </div>
+            <div id="console-log" class="console-area">
+                <div class="log-entry">> Ambiente inicializado. Aguardando entradas...</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Exercício de Segurança da Informação &bull; Pronto para GitHub Pages</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
